@@ -1,0 +1,15 @@
+/* ===== 05 Younger Now — a clean white album ===== */
+.bg-book{background:radial-gradient(ellipse at 50% 55%,#fff,#ECEAE5 75%)!important}
+#book .pg{background:#fff!important;color:#2b1d1c;box-shadow:inset 14px 0 24px -16px rgba(0,0,0,.14)!important}
+#book .pg::before{display:none}
+#book .bk{box-shadow:inset -14px 0 24px -16px rgba(0,0,0,.14)!important}
+#book{filter:none}
+#book .bcov{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)!important}
+#book .bcov .cvi{left:16%;top:14%;width:68%;transform:none;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+#book .bcov .lbl2{background:none;box-shadow:none;transform:translateX(-50%);font:500 12px var(--mono);letter-spacing:.12em;color:#53302F;bottom:8%}
+.bp{mix-blend-mode:normal}
+.bp img{filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+#bkc{color:rgba(30,20,20,.5)!important}#bkc b{color:#2b1d1c!important}
+body.lightdive #logo,body.lightdive #hint,body.lightdive #dates{color:#1a1414!important}
+body.lightdive #wnext{color:#1a1414;border-color:#1a1414}
+body.lightdive #wnext:hover{background:#1a1414;color:#fff}

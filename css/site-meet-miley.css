@@ -1,0 +1,36 @@
+.s-fan{background:radial-gradient(circle,#fff 1.4px,transparent 2px) 0 0/22px 22px,radial-gradient(circle,#FF9BD2 1.2px,transparent 1.8px) 11px 11px/22px 22px,#FFD3EA;font:13px/1.45 Verdana,Tahoma,sans-serif;color:#5a1240;padding:90px 0 0;animation:spk 1.2s steps(2) infinite}
+.s-fan .fx{width:min(1000px,94vw);margin:0 auto;background:#fff;border:4px solid #FF5FB0;box-shadow:0 0 0 6px #fff,0 0 0 9px #FF5FB0,0 20px 60px rgba(120,0,60,.35)}
+.s-fan header{background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/16px 16px,linear-gradient(#FFE3F1,#FFB8DC);padding:26px 20px 0;text-align:center;border-bottom:4px solid #FFD84D}
+.s-fan .wm{font:700 clamp(54px,7.5vw,104px)/.9 'Fredoka',sans-serif;color:#fff;-webkit-text-stroke:3px #E8168C;paint-order:stroke fill;text-shadow:0 0 0 #E8168C,4px 5px 0 #E8168C,0 0 18px rgba(255,255,255,.9);letter-spacing:-.01em}
+.s-fan .wm small{display:block;font-size:.38em;-webkit-text-stroke:2px #E8168C;margin-bottom:-.05em}
+.s-fan .glit{font:700 clamp(38px,5vw,64px)/1 'Fredoka',sans-serif;background:linear-gradient(100deg,#fff 0%,#FFD84D 20%,#fff 40%,#ffb3e0 60%,#fff 80%,#FFD84D 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gl 2.4s linear infinite;filter:drop-shadow(2px 3px 0 #a3005e)}
+.s-fan .sub{color:#E8168C;margin-top:14px!important;font:bold 12px Verdana;margin:6px 0 14px;letter-spacing:.1em}
+.s-fan .mq{overflow:hidden;white-space:nowrap;background:#FFD84D;color:#a3005e;font:bold 12px Verdana;padding:4px 0;margin:0 -20px}
+.s-fan .mq span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite}
+.s-fan nav{display:flex;justify-content:center;gap:4px;padding:8px;background:#fff}
+.s-fan nav a{background:linear-gradient(#ffe0f1,#ffb3dc);border:1px solid #e8168c;border-radius:10px 10px 0 0;padding:4px 12px;font:bold 12px Verdana;color:#a3005e;text-decoration:none}
+.s-fan nav a.on{background:#e8168c;color:#fff}
+.s-fan .cols{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;padding:16px}
+.s-fan .box{border:2px dotted #FF5FB0;background:#FFF0F8;margin-bottom:14px}
+.s-fan .box h4{background:#e8168c;color:#fff;font:bold 12px Verdana;padding:4px 8px}
+.s-fan .box div{padding:8px}
+.s-fan .box img{display:block;width:100%;border:3px solid #fff;box-shadow:0 0 0 1px #FF5FB0}
+.s-fan .bar{height:12px;background:#ffd3ea;margin:3px 0 8px;border:1px solid #e8168c}.s-fan .bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#e8168c 0 6px,#ff5fb0 6px 12px)}
+.s-fan .cnt{font:bold 20px monospace;letter-spacing:4px;background:#000;color:#3f0;padding:4px;text-align:center}
+.s-fan h3{font:700 22px 'Fredoka',sans-serif;color:#e8168c;border-bottom:2px dashed #FF5FB0;margin:4px 0 12px;text-shadow:1px 1px 0 #FFD84D}
+.s-fan .post{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;padding:12px;margin-bottom:14px;background:#fff;border:1px solid #ffc2e2;box-shadow:3px 3px 0 #ffc2e2}
+.s-fan .post img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 8%;border:5px solid #fff;outline:2px solid #FF5FB0}
+.s-fan .post b{color:#e8168c;font-size:11px}
+.s-fan .post h5{font:700 18px/1.2 'Fredoka',sans-serif;margin:4px 0 6px;color:#5a1240}
+.s-fan .post small{display:block;margin-top:8px;color:#c0679b;font-size:11px}
+.s-fan .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.s-fan .gal figure{margin:0;padding:6px;background:linear-gradient(135deg,#FFD84D,#ff7cc3,#7FD4F5,#FFD84D) 0 0/300% 300%;animation:gl 3s linear infinite}
+.s-fan .gal img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border:2px solid #fff}
+.s-fan .gal figcaption{font:bold 10px Verdana;color:#fff;text-align:center;padding-top:4px;text-shadow:1px 1px 0 #a3005e}
+.s-fan .gb{border:2px solid #ffc2e2;padding:10px 12px;margin-bottom:10px;background:#FFF7FB}
+.s-fan .gb q{font:italic 15px Georgia,serif;color:#5a1240}
+.s-fan .gb small{display:block;color:#c0679b;margin-top:4px;font-size:11px}
+.s-fan footer{text-align:center;font:10px Verdana;color:#c0679b;padding:12px;border-top:2px dotted #FF5FB0}
+.s-fan .rv{background:#FFF0F8;padding:40px 20px 60px;border-top:4px double #FF5FB0}
+.s-fan .rv p{font:bold 12px Verdana;color:#c0679b}.s-fan .rv h4{font:700 30px 'Fredoka';color:#e8168c;margin:6px 0}.s-fan .rv em{display:inline-block;background:#FFD84D;color:#a3005e;font:bold 12px Verdana;padding:4px 10px;font-style:normal}
+.s-fan .rc{border:8px solid #fff;outline:3px solid #e8168c}

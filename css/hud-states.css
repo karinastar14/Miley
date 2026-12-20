@@ -1,0 +1,6 @@
+body.rc #logo,body.rc #count,body.rc #dates,body.rc #hint,body.rc #scrub,body.rc #accline,body.rc #play,body.fdown #logo,body.fdown #count,body.fdown #dates,body.fdown #hint,body.fdown #accline,body.intro #logo,body.intro #count,body.intro #dates,body.intro #hint,body.intro #scrub,body.intro #accline{opacity:0;pointer-events:none}
+#logo,#count,#dates,#hint,#scrub,#accline{transition:opacity .5s}
+body.trans #tl{opacity:0}
+#gridin{position:fixed;inset:0;z-index:31;pointer-events:none}
+#gridin i{position:absolute;left:0;top:0;width:var(--c);height:var(--c);background:#222 center/cover;box-shadow:0 20px 40px rgba(0,0,0,.55);opacity:0;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .5s}
+#gridin i.q{display:grid;place-items:center;background:#0E0D0D;border:2px dashed rgba(237,235,230,.5);font:700 calc(var(--c)*.7)/1 'Karantina';color:var(--paper)}

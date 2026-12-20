@@ -1,0 +1,11 @@
+#scrub{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:45;display:flex;align-items:flex-end;gap:10px;padding:14px 18px}
+#scrub button{all:unset;cursor:pointer;position:relative;width:8px;height:8px;border-radius:50%;background:rgba(237,235,230,.45);transition:width .25s,height .25s,border-radius .25s,background .25s,transform .2s}
+#scrub button.cur{background:var(--paper)}
+#scrub button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#scrub:hover button,#scrub:focus-within button{width:40px;height:40px;border-radius:2px;background:#333 center/cover}
+#scrub:hover button.cur{box-shadow:0 0 0 2px var(--paper)}
+#scrub:hover button:hover{transform:scale(1.45);box-shadow:0 0 0 2px var(--acc);z-index:2}
+#scrub button span{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11px var(--mono);background:var(--paper);color:var(--ink);padding:3px 7px;opacity:0;pointer-events:none;transition:.2s}
+#scrub button:hover span{opacity:1}
+.blur #track{filter:blur(6px)}
+@media(max-width:700px){#hint{display:none}#dates{max-width:60vw}#scrub{gap:6px}#scrub:hover button{width:24px;height:24px}}

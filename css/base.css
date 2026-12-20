@@ -1,0 +1,13 @@
+/* VOICE: a tabloid archive with no filter — loud headlines, quiet facts
+   IDEA: a photocopied scrapbook you fall into; covers are doors, life is behind them
+   PICTURE: the album cover, huge, then layers of clippings rushing at the camera
+   COLOUR and TYPE: ink black + photocopy paper; one era accent; IBM Plex Mono anchor, era display fonts
+   LAYOUT: fixed anchors (logo TL, counter TR, dates BL, scrubber BC); everything else moves */
+:root{--ink:#0E0D0D;--paper:#EDEBE6;--acc:#FF5FA2;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:15px/1.5 var(--mono)}
+body{touch-action:none;user-select:none;-webkit-user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(3) infinite}
+@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%)}

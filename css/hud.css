@@ -1,0 +1,11 @@
+.anchor{position:fixed;z-index:40;font:500 13px/1.2 var(--mono);letter-spacing:.02em;pointer-events:none}
+#logo{top:28px;left:40px;font-size:30px;font-weight:400;line-height:1;pointer-events:none;cursor:default;transition:opacity .3s}
+#count{display:none!important}
+#wnext{position:fixed;top:24px;right:32px;z-index:46;display:inline-flex;align-items:center;gap:22px;border:1px solid rgba(237,235,230,.85);border-radius:8px;padding:8px 10px 8px 12px;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#EDEBE6;cursor:pointer;transition:opacity .8s,background .25s,color .25s}
+#wnext i{width:7px;height:7px;border:1px solid currentColor;border-radius:50%}
+#wnext:hover{background:#EDEBE6;color:#0B0B0B}
+body.rc #wnext,body.fdown #wnext{opacity:0;pointer-events:none}
+#logo,#hint,#dates,#play,#accline,#tlh{transition:opacity .8s}
+#dates{bottom:34px;left:40px;max-width:30vw}
+#hint{bottom:34px;right:40px;text-align:right;opacity:.7;max-width:28vw}
+#accline{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:41;transition:width .2s,background .4s}

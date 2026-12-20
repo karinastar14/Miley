@@ -1,0 +1,3 @@
+#intro{position:fixed;inset:0;z-index:30;overflow:hidden;color:#EDEBE6;will-change:transform}
+#intro.gone{visibility:hidden;pointer-events:none}
+#tl.drag{transition:none!important}
