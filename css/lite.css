@@ -11,5 +11,6 @@
 }
 @media (max-width:600px){
  #credit{white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 32px);font-size:9px;line-height:1.35}
- #dates{bottom:64px!important;left:20px!important}
+ #dates{bottom:84px!important;left:20px!important}
+ #scrub{bottom:44px!important}
 }
