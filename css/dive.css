@@ -74,9 +74,12 @@
 .bg-cut{background:var(--cbg)!important}.bg-cut.flash{background:var(--cacc)!important}
 .bg-spiral{background:conic-gradient(from var(--ang,0deg),var(--cbg),#6F5D5A,#1e100f,#A49A96,var(--cbg))!important}
 .bg-catalog{background:var(--cbg)!important}
-#play{position:fixed;right:40px;bottom:64px;z-index:46;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 10px;background:#EDEBE6;color:#0E0D0D;font:700 22px/1 'Karantina',sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:opacity .4s,transform .2s}
-#play b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#0E0D0D;font:11px/1 sans-serif}
-#play:hover{transform:scale(1.04)}#play:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#play{position:fixed;right:32px;bottom:calc(9vh + 70px);z-index:46;display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(237,235,230,.85);border-radius:8px;padding:8px 12px 8px 10px;background:rgba(11,11,11,.35);color:#EDEBE6;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:opacity .4s,background .25s,color .25s;animation:playIn .7s cubic-bezier(.2,.9,.2,1) both}
+#play.again{animation:none}
+@keyframes playIn{from{transform:translateX(calc(100% + 60px));opacity:0}}
+#play b{display:grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;font:8px/1 sans-serif;padding-left:1px}
+#play:hover{background:#EDEBE6;color:#0B0B0B}#play:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+body.lightdive #play{color:#1a1414;border-color:#1a1414;background:rgba(255,255,255,.5)}
 body.intro #play,body.fdown #play{opacity:0;pointer-events:none}
 
 /* ===== Younger Now: a diary you open and leaf through */
