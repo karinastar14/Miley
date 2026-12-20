@@ -3,231 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MILEY — System</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Fredoka:wght@700&family=Big+Shoulders+Stencil+Display:wght@900&family=Monoton&family=Rubik+Wet+Paint&family=Rye&family=Archivo+Black&family=Karantina:wght@700&family=Bodoni+Moda:ital,wght@1,700&family=Italiana&family=Bebas+Neue&display=swap" rel="stylesheet">
+<title>MILEY — the system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Fredoka:wght@700&family=Big+Shoulders+Stencil+Display:wght@900&family=Monoton&family=Rubik+Wet+Paint&family=Rye&family=Archivo+Black&family=Karantina:wght@700&family=Bodoni+Moda:ital,wght@1,700&family=Italiana&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
-/* VOICE: the brand book of a photocopied archive — strict about the anchors, loose about everything else
-   IDEA: the system sheet pinned inside the site's own folder: tokens → atoms → molecules → states
-   PICTURE: live specimens — the real clipping, the real scrubber, the real wall note
-   COLOUR and TYPE: ink + paper, era accents as swatches; IBM Plex Mono body, Karantina headings
-   LAYOUT: one long sheet, numbered sections, specimens on the right */
-:root{--ink:#0E0D0D;--paper:#EDEBE6;--acc:#FF3EA5;--mono:'IBM Plex Mono',ui-monospace,monospace;--head:'Karantina',sans-serif;--g:#8E8982;color-scheme:dark}
+/* Same tokens as the site (css/base.css, css/opening-strobe.css, css/dive.css). Era values are read live from js/eras.js. */
+:root{--ink:#0B0B0B;--paper:#EDEBE6;--line:rgba(237,235,230,.18);--dim:rgba(237,235,230,.6);--acc:#FF5FA2;
+ --mono:'IBM Plex Mono',ui-monospace,monospace;--grot:'Space Grotesk',sans-serif;--logo:'Archivo Black',sans-serif;--head:'Karantina',sans-serif;
+ --gutter:32px;--r-pill:8px;--r-drawer:999px;--ease:cubic-bezier(.2,.9,.2,1)}
 *{box-sizing:border-box;margin:0;min-width:0}
-body{background:var(--ink);color:var(--paper);font:15px/1.55 var(--mono);overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(rgba(237,235,230,.07) 1.2px,transparent 1.7px) 0 0/7px 7px;z-index:0}
+body{background:var(--ink);color:var(--paper);font:15px/1.55 var(--grot);overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 a{color:inherit}
-.band{position:relative;z-index:1;padding:clamp(36px,5vw,72px) max(5vw,16px);border-top:1px solid rgba(237,235,230,.14);max-width:1440px;margin:0 auto}
-h2{font:700 clamp(44px,6vw,84px)/.9 var(--head);margin-bottom:8px}
-h3{font:700 28px/1 var(--head);margin:28px 0 12px;color:var(--paper)}
-.lede{max-width:62ch;opacity:.75;margin-bottom:26px}
-.lbl{font:500 11px var(--mono);opacity:.55;letter-spacing:.02em}
-code{font:500 12px var(--mono);background:rgba(237,235,230,.1);padding:1px 6px}
-.grid{display:grid;gap:18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:24px var(--gutter)}
+.logo{font:400 30px/1 var(--logo)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h1{font:500 clamp(48px,8vw,120px)/.9 var(--grot);letter-spacing:-.035em}
+h2{font:700 clamp(40px,5vw,72px)/.9 var(--head);margin-bottom:8px}
+h3{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:36px 0 14px}
+.lead{max-width:62ch;color:var(--dim);font-size:17px}
+.k{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:860px){.g2,.g3,.g5{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:4px;padding:20px;position:relative;overflow:hidden}
+.card .k{display:block;margin-bottom:14px}
+.mono{font:400 13px/1.5 var(--mono)}
+
+/* --- rules --- */
+.rules{counter-reset:r;display:grid;gap:0;margin-top:28px}
+.rules li{list-style:none;display:grid;grid-template-columns:72px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line);font:500 clamp(22px,2.4vw,32px)/1.15 var(--grot);letter-spacing:-.01em}
+.rules li::before{counter-increment:r;content:counter(r,decimal-leading-zero);font:400 12px/2.6 var(--mono);color:var(--dim)}
+.rules small{display:block;font:400 14px/1.5 var(--mono);color:var(--dim);margin-top:6px;letter-spacing:0}
+
+/* --- tokens --- */
+.sw{display:flex;flex-direction:column;gap:8px}
+.sw i{display:block;height:72px;border-radius:3px;border:1px solid var(--line)}
+.sw span{font:400 12px/1.3 var(--mono)}
+.typerow{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.typerow .s{font-size:40px;line-height:1}
+.motion{display:grid;grid-template-columns:200px 1fr 160px;gap:20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.track{height:4px;background:var(--line);border-radius:2px;position:relative}
+.track b{position:absolute;left:0;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--paper);animation:mv var(--d) var(--e) infinite alternate}
+@keyframes mv{to{left:calc(100% - 14px)}}
+
+/* --- atoms (exact copies of the site's components) --- */
+.stage{position:relative;height:150px;background:#000;border-radius:4px;overflow:hidden;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:22px;border:1px solid rgba(237,235,230,.85);border-radius:var(--r-pill);padding:8px 10px 8px 12px;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--paper);cursor:pointer;transition:background .25s,color .25s;background:none}
+.pill i{width:7px;height:7px;border:1px solid currentColor;border-radius:50%}
+.pill:hover,.pill.h{background:var(--paper);color:var(--ink)}
+.drawer{position:absolute;right:-22px;top:50%;translate:0 -50%;display:inline-flex;align-items:center;border:1px solid rgba(237,235,230,.85);border-right:0;border-radius:var(--r-drawer) 0 0 var(--r-drawer);padding:9px 40px 9px 9px;background:rgba(11,11,11,.55);color:var(--paper);font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s,right .45s var(--ease)}
+.drawer b{display:grid;place-items:center;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;font:12px/1 sans-serif;padding-left:2px}
+.drawer span{display:inline-block;max-width:0;overflow:hidden;opacity:0;transition:max-width .5s var(--ease),margin .5s,opacity .3s}
+.drawer:hover,.drawer.h{right:0;background:var(--paper);color:var(--ink)}
+.drawer:hover span,.drawer.h span{max-width:300px;margin-left:14px;opacity:1}
+.credit{font:400 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);padding:4px 8px;border-radius:3px}
+.dots{display:flex;gap:10px;align-items:flex-end}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(237,235,230,.35)}
+.dots i.on{background:var(--paper);transform:scale(1.4)}
+
+/* --- molecules --- */
+.name{display:flex;justify-content:center;gap:.03em;font-size:clamp(70px,11vw,170px);line-height:.85;white-space:nowrap}
+.name span{display:inline-block;min-width:.6em;text-align:center}
+.arc{position:relative;height:240px;overflow:hidden;background:#000;border-radius:4px}
+.arc img{position:absolute;left:50%;top:40px;width:120px;aspect-ratio:1;object-fit:cover;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+
+/* --- screen map --- */
+.screen{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:6px;background:radial-gradient(ellipse at center,#1b1a1a,#000 75%);font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.screen>*{position:absolute}
+.screen .tag{color:var(--acc);font-size:10px;margin-top:6px;display:block;text-transform:none;letter-spacing:0}
+
+/* --- flow --- */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:24px}
+.flow div{border-top:2px solid var(--paper);padding:14px 14px 0 0}
+.flow b{display:block;font:700 30px/1 var(--head);margin:8px 0 6px}
+.flow p{font:400 13px/1.45 var(--mono);color:var(--dim)}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font:400 13px/1.45 var(--mono);margin-top:16px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+
+/* --- doors (the nine transitions, live) --- */
+.door{height:170px;background:#000;border-radius:4px;display:grid;place-items:center;overflow:hidden;perspective:500px}
+.door i{width:64px;aspect-ratio:1;background:center/cover;animation:var(--a) 2.6s var(--ease) infinite}
+@keyframes zoom{0%,20%{transform:none;filter:none;opacity:1}80%{transform:scale(5);filter:blur(8px);opacity:1}100%{transform:scale(5);opacity:0}}
+@keyframes spin{0%,20%{transform:none}80%{transform:rotate(540deg) scale(5)}100%{transform:rotate(540deg) scale(5);opacity:0}}
+@keyframes iris{0%,20%{clip-path:circle(72%);transform:none}80%,100%{clip-path:circle(0%);transform:scale(2.6)}}
+@keyframes tilt{0%,20%{transform:none}80%{transform:rotateX(70deg) translateZ(380px)}100%{transform:rotateX(70deg) translateZ(380px);opacity:0}}
+@keyframes split{0%,20%{clip-path:inset(0);transform:none}50%{clip-path:inset(0 50% 0 0);transform:translateX(-40px) rotate(-10deg) scale(1.6)}100%{clip-path:inset(0 50% 0 0);transform:translateX(-160px) rotate(-14deg) scale(2.4);opacity:0}}
+@keyframes flip{0%,20%{transform:none}80%{transform:rotateY(200deg) scale(4)}100%{transform:rotateY(200deg) scale(4);opacity:0}}
+@keyframes tunnel{0%,20%{transform:none;box-shadow:0 0 0 0 rgba(237,235,230,0)}80%{transform:scale(6);box-shadow:0 0 0 6px rgba(237,235,230,.4),0 0 0 14px rgba(237,235,230,.25),0 0 0 24px rgba(237,235,230,.12)}100%{transform:scale(6);opacity:0}}
+@keyframes strobe{0%,20%{transform:none;opacity:1}35%{transform:scale(1.8);opacity:.15}50%{transform:scale(3);opacity:1}65%{transform:scale(5);opacity:.15}80%,100%{transform:scale(9);opacity:0}}
+@keyframes fall{0%,20%{transform:none;filter:none}80%,100%{transform:scale(.05) rotate(-35deg);filter:brightness(0)}}
+
+/* --- era kits --- */
+.era{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}
+.era img{width:96px;aspect-ratio:1;object-fit:cover;display:block}
+.era h4{font-size:30px;line-height:1;font-weight:400;margin-bottom:8px}
+.pal{display:flex;gap:4px;margin:10px 0}
+.pal i{width:22px;height:22px;border-radius:2px;border:1px solid var(--line)}
+footer{padding:40px var(--gutter) 60px;color:var(--dim);font:400 12px/1.6 var(--mono)}
 </style>
 </head>
 <body>
+<header class="top"><span class="logo">MILEY</span><a class="pill" href="index.html">Back to the site <i></i></a></header>
 
-<style>
-.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;padding-top:clamp(40px,7vw,96px)}
-.ransom{display:flex;gap:10px}
-.ransom span{display:grid;place-items:center;width:clamp(54px,8vw,104px);height:clamp(68px,10vw,130px);font-size:clamp(48px,7.4vw,100px);line-height:1}
-.ransom span:nth-child(odd){background:var(--paper);color:var(--ink)}.ransom span:nth-child(even){background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
-.ransom span:nth-child(1){font-family:'Bodoni Moda';font-style:italic;font-weight:700;transform:rotate(-3deg)}
-.ransom span:nth-child(2){font-family:'Big Shoulders Stencil Display';font-weight:900;transform:rotate(2deg)}
-.ransom span:nth-child(3){font-family:'Rye';transform:rotate(-1deg)}
-.ransom span:nth-child(4){font-family:'Monoton';transform:rotate(3deg)}
-.ransom span:nth-child(5){font-family:'Fredoka';font-weight:700;transform:rotate(-2deg)}
-.top p{max-width:46ch;opacity:.8}
-.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font:500 13px var(--mono)}
-.nav a{text-decoration:none;border-bottom:1px solid rgba(237,235,230,.35)}
-.nav a.go{background:var(--paper);color:var(--ink);padding:3px 10px;border:0}
-</style>
-<header class="band top" style="border:0">
-  <div>
-    <div class="ransom" aria-label="MILEY"><span>M</span><span>I</span><span>L</span><span>E</span><span>Y</span></div>
-    <nav class="nav"><a href="#tokens">01 Tokens</a><a href="#atoms">02 Atoms</a><a href="#molecules">03 Molecules</a><a href="#states">04 States</a><a href="#eras">05 Era kits</a><a class="go" href="./">Open the product ↗</a></nav>
-  </div>
-  <p><b>The system.</b> Every album was born from a life. Ten eras, ten different sites — held together by a few anchors that never move. This page lives in the same folder as the product and documents exactly what it uses.</p>
-</header>
-
-<style>
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.sw div{border:1px solid rgba(237,235,230,.18)}
-.sw i{display:block;height:84px}
-.sw p{padding:8px 10px;font:500 12px/1.4 var(--mono)}
-.sw p span{display:block;opacity:.55;font-weight:400}
-.ts{display:grid;gap:14px}
-.ts div{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:baseline;border-bottom:1px solid rgba(237,235,230,.12);padding-bottom:12px}
-.sp{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
-.sp i{display:block;background:var(--acc);height:14px}
-.mo{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.mo div{border:1px solid rgba(237,235,230,.18);padding:14px}
-.mo b{display:block;font:500 13px var(--mono);margin-bottom:4px}
-</style>
-<section class="band" id="tokens">
-  <p class="lbl">01</p><h2>Tokens</h2>
-  <p class="lede">The smallest decisions. Anchors are fixed for the whole site; era tokens swap when you enter an era.</p>
-  <h3>Colour · anchors</h3>
-  <div class="sw">
-    <div><i style="background:#0E0D0D;box-shadow:inset 0 0 0 1px rgba(237,235,230,.2)"></i><p>--ink<span>#0E0D0D · every background outside an era</span></p></div>
-    <div><i style="background:#EDEBE6"></i><p>--paper<span>#EDEBE6 · clippings, strips, the only light</span></p></div>
-    <div><i style="background:#8E8982"></i><p>--muted<span>#8E8982 · labels, dates at rest</span></p></div>
-    <div><i style="background:linear-gradient(90deg,#E8168C,#2FBF71,#E71DBF,#C12768,#06446B)"></i><p>--acc<span>one per era, from its cover</span></p></div>
-  </div>
-  <h3>Colour · era (5 per era, sampled from the cover)</h3>
-  <p class="lede" style="margin-bottom:12px"><code>--cbg</code> background · <code>--ccard</code> clipping · <code>--cink</code> text on clipping · <code>--ctx</code> headline · <code>--cacc</code> accent</p>
-  <div id="eraSw" class="grid"></div>
-  <h3>Type</h3>
-  <div class="ts">
-    <div><span class="lbl">--mono · body</span><span style="font:400 18px var(--mono)">IBM Plex Mono 400/500 — every date, caption, quote, label. One body font for the whole site.</span></div>
-    <div><span class="lbl">--head · system</span><span style="font:700 44px/1 var(--head)">Karantina 700 — the site's own voice</span></div>
-    <div><span class="lbl">--wall · fan wall</span><span style="font:500 26px/1.1 'Space Grotesk';text-transform:lowercase">space grotesk 500 — the crowd</span></div>
-    <div><span class="lbl">--era · headline</span><span style="font-size:15px;opacity:.75">One display face per era, only for its headline — see 05.</span></div>
-  </div>
-  <h3>Space · grid · motion</h3>
-  <div class="mo">
-    <div><b>Grid</b>12 columns at 1440 · margin 48 · gutter 24</div>
-    <div><b>Space scale</b><div class="sp" style="margin-top:8px"><i style="width:8px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:40px"></i><i style="width:64px"></i><i style="width:96px"></i></div><span class="lbl">8 · 16 · 24 · 40 · 64 · 96</span></div>
-    <div><b>Snap</b>ease-out · 600 ms — the magnetic stop on a cover</div>
-    <div><b>Zoom-out</b>cubic-bezier(.7,0,.2,1) · 350 ms — the exit, identical in every era</div>
-    <div><b>Floor change</b>cubic-bezier(.7,0,.2,1) · 900 ms — intro ↔ one life ↔ wall</div>
-    <div><b>Grain</b>noise · 14% overlay · halftone dots 7–8 px</div>
-  </div>
+<div class="wrap">
+<section style="border-top:0;padding-top:40px">
+ <p class="k">The system · live</p>
+ <h1 style="margin:14px 0 22px">Two languages.<br>One set of rules.</h1>
+ <p class="lead">Everything on this page is the real thing: the same tokens, components and motion the site uses. The era colours, fonts and covers below are read straight from <span class="mono">js/eras.js</span>, the one file the whole site draws from.</p>
 </section>
 
-<style>
-.row{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
-.cell{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.strip{display:inline-block;padding:6px 14px 7px;font:400 18px/1.25 var(--mono);clip-path:polygon(0 8%,12% 0,40% 6%,70% 0,100% 5%,98% 50%,100% 94%,70% 100%,36% 93%,10% 100%,1% 88%)}
-.strip.l{background:var(--paper);color:var(--ink)}.strip.d{background:#000;color:var(--paper);outline:1px solid rgba(237,235,230,.5);outline-offset:-4px}
-.dot{width:8px;height:8px;border-radius:50%;background:rgba(237,235,230,.45)}.dot.cur{background:var(--paper)}
-.sq{width:40px;height:40px;border-radius:2px;background:#333 center/cover}
-.date{font:500 13px var(--mono)}
-.tag{display:inline-block;background:var(--acc);color:var(--ink);font:500 12px var(--mono);padding:0 6px}
-.play{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 9px;background:var(--paper);color:var(--ink);font:500 13px var(--mono);transform:rotate(-1.5deg);clip-path:polygon(0 8%,14% 0,45% 6%,78% 0,100% 6%,98% 55%,100% 95%,66% 100%,30% 94%,6% 100%,1% 70%)}
-.play b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);font-size:11px}
-.btn{font:700 26px var(--head);padding:4px 20px;background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
-.inp{font:400 16px var(--mono);padding:12px 16px;background:var(--paper);color:var(--ink);width:280px;opacity:.75}
-.letter{display:grid;place-items:center;width:64px;height:80px;font:400 62px/1 'Rye';background:var(--paper);color:var(--ink);transform:rotate(-2deg)}
-</style>
-<section class="band" id="atoms">
-  <p class="lbl">02</p><h2>Atoms</h2>
-  <p class="lede">The parts that are never split further. Each one reads its colour from the tokens, so the same atom wears every era.</p>
-  <div class="row">
-    <div class="cell"><span class="letter">L</span><span class="lbl">ransom letter</span></div>
-    <div class="cell"><span class="strip l">You know the songs.</span><span class="strip d">You don’t know what happened in between.</span><span class="lbl">torn strip · light / dark</span></div>
-    <div class="cell"><span class="date">09.09.2013</span><span class="lbl">date stamp</span></div>
-    <div class="cell"><span class="tag">RUMOUR · UNCONFIRMED</span><span class="lbl">rumour tag</span></div>
-    <div class="cell"><div style="display:flex;gap:10px;align-items:center"><span class="dot"></span><span class="dot cur"></span><span class="dot"></span><span class="sq" style="background-image:url(img/03.jpg)"></span></div><span class="lbl">scrubber dot · current dot · cover square</span></div>
-    <div class="cell"><span class="play"><b>▶</b>Wrecking Ball</span><span class="lbl">play sticker</span></div>
-    <div class="cell"><div style="display:flex"><span class="inp">what do you want from her?</span><span class="btn">SEND</span></div><span class="lbl">input · button</span></div>
-  </div>
+<section>
+ <h2>The rules</h2>
+ <ol class="rules">
+  <li><span>The site is about her life. The albums are what was born from it.<small>Covers are doors; life is behind them.</small></span></li>
+  <li><span>Down is the journey. Inward is life.<small>The arc turns as you scroll; inside an album, scrolling carries you into the next one.</small></span></li>
+  <li><span>Two languages.<small>Language A frames the site (opening, What’s next?). Language B is ten languages — one per album, taken from its cover.</small></span></li>
+  <li><span>Anchors never move.<small>Logo top-left · What’s next? top-right · dates bottom-left · album dots bottom-centre (inside albums only) · song drawer right edge.</small></span></li>
+  <li><span>Every moment has a date and a source. Rumours are labelled.<small>No filter, no judgement — not a victim, not a hero. A person.</small></span></li>
+ </ol>
 </section>
 
-<style>
-.mol{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px;align-items:start}
-.clip{background:var(--ccard,#EDEBE6);color:var(--cink,#0E0D0D);padding:18px 22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.55);clip-path:polygon(0 3%,6% 0,20% 2%,35% 0,52% 3%,70% 0,86% 2%,100% 0,99% 30%,100% 60%,98% 100%,80% 97%,62% 100%,44% 97%,25% 100%,8% 97%,0 100%,2% 60%);transform:rotate(-1.5deg)}
-.clip .d{font:500 13px var(--mono);border-bottom:1.5px solid currentColor;padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
-.clip p{font:400 19px/1.3 var(--mono)}
-.clip.rumor{background:#000;color:var(--paper);outline:2px dashed var(--paper);outline-offset:-8px}
-.ph{background:#EDEBE6;padding:10px 10px 30px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:rotate(2deg);width:220px}
-.ph i{display:block;aspect-ratio:4/5;background:center/cover}
-.quote{font:italic 400 26px/1.2 var(--mono)}.quote small{display:block;font:500 12px var(--mono);font-style:normal;margin-top:10px;color:var(--acc)}
-.reveal{text-align:center}.reveal i{display:block;width:180px;aspect-ratio:1;margin:0 auto 14px;background:center/cover;box-shadow:0 0 0 2px var(--paper)}
-.reveal p{font:500 13px var(--mono);opacity:.85}.reveal b{display:block;font:500 14px var(--mono);margin-top:10px}.reveal em{display:inline-block;margin-top:8px;padding:3px 10px;background:var(--acc);color:var(--ink);font:500 12px var(--mono);font-style:normal}
-.wn{display:inline-block;padding:12px 16px 10px;background:rgba(18,17,17,.82);box-shadow:inset 0 0 0 1px rgba(237,235,230,.14);text-align:center;transform:rotate(-3deg)}
-.wn p{font:500 28px/1.05 'Space Grotesk';text-transform:lowercase}.wn small{display:block;margin-top:4px;font:500 11px var(--mono);opacity:.55}
-.scrub{display:flex;gap:10px;align-items:flex-end;padding:14px 18px;background:rgba(237,235,230,.04)}
-.hud{position:relative;aspect-ratio:16/10;background:#000;border:1px solid rgba(237,235,230,.2);font:500 10px var(--mono)}
-.hud>span{position:absolute}
-</style>
-<section class="band" id="molecules">
-  <p class="lbl">03</p><h2>Molecules</h2>
-  <p class="lede">Atoms put together. These are what you actually meet inside a dive, on the timeline and on the wall.</p>
-  <div class="mol">
-    <div class="cell"><div class="clip"><div class="d"><span>09.2013</span></div><p>Wrecking Ball comes out — and days later, the engagement to Liam is off.</p></div><span class="lbl">clipping = date stamp + body</span></div>
-    <div class="cell"><div class="clip rumor"><div class="d"><span>2019</span><span class="tag">RUMOUR · UNCONFIRMED</span></div><p>Red carpet clips go viral. Tabloids claim a fight.</p></div><span class="lbl">rumour clipping = clipping + rumour tag</span></div>
-    <div class="cell"><div class="ph"><i style="background-image:url(img/e3/02.jpg)"></i></div><span class="lbl">photo = image + paper frame (default; each era may replace it)</span></div>
-    <div class="cell"><p class="quote">“Never felt more me in my whole life.”<small>Miley on Twitter, after the haircut, 08.2012</small></p><span class="lbl">quote = italic mono + source</span></div>
-    <div class="cell"><div class="reveal"><i style="background-image:url(img/08.jpg)"></i><p>and from all of this came</p><b>Flowers · Jaded · River</b><em>Her first two Grammys</em></div><span class="lbl">reveal = cover + "born" line + songs + award (no title when the cover has none)</span></div>
-    <div class="cell"><div class="wn"><p>more music</p><small>♥ 40 people want this</small></div><span class="lbl">wall note = wish + like count</span></div>
-    <div class="cell"><div class="scrub"><span class="sq" style="background-image:url(img/01.jpg)"></span><span class="sq" style="background-image:url(img/02.jpg)"></span><span class="sq" style="background-image:url(img/03.jpg);transform:scale(1.45);box-shadow:0 0 0 2px var(--acc)"></span><span class="sq" style="background-image:url(img/04.jpg)"></span><span class="sq" style="background-image:url(img/05.jpg)"></span></div><span class="lbl">scrubber, opened (hover)</span></div>
-    <div class="cell" style="grid-column:1/-1;width:100%"><div class="hud" style="width:100%;max-width:760px"><span style="left:4%;top:5%;font-size:14px;font-family:Monoton">MILEY</span><span style="right:4%;top:6%">03 / 10</span><span style="left:4%;bottom:6%">09.2013</span><span style="left:50%;bottom:6%;transform:translateX(-50%)">• • ● • • • • • • •</span><span class="play" style="position:absolute;right:4%;bottom:14%"><b>▶</b>Wrecking Ball</span></div><span class="lbl">HUD = the four anchors: logo TL · counter TR · date BL · scrubber BC (+ play sticker)</span></div>
-  </div>
+<section>
+ <h2>Tokens</h2>
+ <h3>Colour — Language A</h3>
+ <div class="grid g5">
+  <div class="sw"><i style="background:#0B0B0B"></i><span>--ink<br>#0B0B0B</span></div>
+  <div class="sw"><i style="background:#EDEBE6"></i><span>--paper<br>#EDEBE6</span></div>
+  <div class="sw"><i style="background:rgba(237,235,230,.18)"></i><span>--line<br>paper 18%</span></div>
+  <div class="sw"><i style="background:rgba(11,11,11,.55)"></i><span>glass<br>ink 55%</span></div>
+  <div class="sw"><i style="background:#FF5FA2"></i><span>--acc<br>#FF5FA2</span></div>
+ </div>
+ <h3>Colour — Language B (one accent per era, from its cover)</h3>
+ <div class="grid g5" id="accents"></div>
+
+ <h3>Type</h3>
+ <div class="typerow"><span class="k">Logo · Archivo Black</span><span class="s" style="font-family:var(--logo)">MILEY</span></div>
+ <div class="typerow"><span class="k">Headline · Karantina 700</span><span class="s" style="font:700 48px/1 var(--head)">Ten albums. One life.</span></div>
+ <div class="typerow"><span class="k">Text · Space Grotesk</span><span style="font:500 24px/1.2 var(--grot)">You know the songs. Not the life in between.</span></div>
+ <div class="typerow"><span class="k">Anchor · IBM Plex Mono</span><span class="mono" style="text-transform:uppercase;letter-spacing:.04em">What’s next? · 2013 — 2014 · Student project</span></div>
+ <div class="typerow"><span class="k">Ten era faces</span><span id="faces" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:30px;line-height:1.1"></span></div>
+
+ <h3>Space &amp; shape</h3>
+ <div class="grid g3 mono">
+  <div class="card"><span class="k">Edge gutter</span>32px (anchors sit 24–40px from the edge)</div>
+  <div class="card"><span class="k">Pill radius</span>8px — buttons · 999px — the song drawer</div>
+  <div class="card"><span class="k">Lines</span>1px, paper at 85% for controls, 18% for rules</div>
+ </div>
+
+ <h3>Motion</h3>
+ <div class="motion"><span class="k">Hover</span><div class="track"><b style="--d:.25s;--e:ease"></b></div><span class="mono">.25s ease</span></div>
+ <div class="motion"><span class="k">Drawer / slide-in</span><div class="track"><b style="--d:.5s;--e:cubic-bezier(.2,.9,.2,1)"></b></div><span class="mono">.45–.7s ease-out</span></div>
+ <div class="motion"><span class="k">Door (album → album)</span><div class="track"><b style="--d:1.65s;--e:cubic-bezier(.6,0,.35,1)"></b></div><span class="mono">.7s rise + .95s dive</span></div>
+ <div class="motion"><span class="k">Strobe cut</span><div class="track"><b style="--d:.12s;--e:steps(1)"></b></div><span class="mono">115–170ms per cover</span></div>
+ <div class="motion"><span class="k">Scroll</span><div class="track"><b style="--d:1.2s;--e:cubic-bezier(.2,.8,.2,1)"></b></div><span class="mono">follows the wheel, eased</span></div>
 </section>
 
-<style>
-.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.st>div{border:1px solid rgba(237,235,230,.18);padding:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-height:150px}
-.st .lbl{margin-top:auto}
-</style>
-<section class="band" id="states">
-  <p class="lbl">04</p><h2>States</h2>
-  <p class="lede">How each piece behaves. The site has five floors: intro → one life → timeline → dive → wall.</p>
-  <h3>Wall note</h3>
-  <div class="st">
-    <div><span class="wn"><p>a world tour</p><small>♥ 3 people want this</small></span><span class="lbl">rest · floats ±10 px</span></div>
-    <div><span class="wn" style="transform:scale(1.2);background:rgba(237,235,230,.18)"><p>a world tour</p><small style="opacity:1">♥ 3 people want this</small></span><span class="lbl">hover · scale 1.28 · straightens · on top</span></div>
-    <div><span class="wn" style="background:rgba(255,62,165,.22)"><p style="color:var(--acc)">a world tour</p><small style="opacity:1;color:var(--acc)">♥ 4 people want this</small></span><span class="lbl">liked · accent · count +1</span></div>
-    <div><span class="wn"><p style="font-size:44px">more music</p><small>♥ 40 people want this</small></span><span class="lbl">popular · type grows with likes</span></div>
-  </div>
-  <h3>Scrubber</h3>
-  <div class="st">
-    <div><div style="display:flex;gap:10px"><span class="dot"></span><span class="dot"></span><span class="dot cur"></span><span class="dot"></span></div><span class="lbl">rest · dots</span></div>
-    <div><div style="display:flex;gap:10px"><span class="sq" style="background-image:url(img/01.jpg)"></span><span class="sq" style="background-image:url(img/02.jpg)"></span><span class="sq" style="background-image:url(img/03.jpg)"></span></div><span class="lbl">hover bar · covers open</span></div>
-    <div><div style="display:flex;gap:10px;align-items:flex-end"><span class="sq" style="background-image:url(img/01.jpg)"></span><span class="sq" style="background-image:url(img/02.jpg);transform:scale(1.45);box-shadow:0 0 0 2px var(--acc)"></span></div><span class="lbl">hover cover · scale 1.45</span></div>
-    <div><div style="display:flex;gap:6px;filter:blur(3px)"><span class="sq" style="background-image:url(img/05.jpg)"></span><span class="sq" style="background-image:url(img/06.jpg)"></span><span class="sq" style="background-image:url(img/07.jpg)"></span></div><span class="lbl">click · fast scroll with blur → magnetic stop</span></div>
-  </div>
-  <h3>Cover on the timeline</h3>
-  <div class="st">
-    <div><span class="sq" style="width:90px;height:90px;background-image:url(img/03.jpg);filter:brightness(.5) saturate(.85)"></span><span class="lbl">neighbour · dimmed · scale .42–1</span></div>
-    <div><span class="sq" style="width:90px;height:90px;background-image:url(img/03.jpg);box-shadow:0 20px 40px rgba(0,0,0,.6)"></span><span class="lbl">current · full colour · snapped</span></div>
-    <div><span style="font:500 12px var(--mono)">keep scrolling to fall into this era</span><span class="lbl">ready · prompt + drip line</span></div>
-    <div><span class="sq" style="width:90px;height:90px;background-image:url(img/03.jpg)"></span><span class="lbl">visited · no prompt, scrolling moves on</span></div>
-  </div>
-  <h3>Wall input</h3>
-  <div class="st">
-    <div><span class="inp" style="width:100%">what do you want from her?</span><span class="lbl">empty</span></div>
-    <div><span class="inp" style="width:100%;opacity:1;box-shadow:inset 0 -3px 0 var(--acc)">a country album|</span><span class="lbl">focus · accent underline</span></div>
-    <div><span style="font:400 11px var(--mono);opacity:.6">sign in to Claude to add your voice</span><span class="lbl">read-only · signed out / outside viewer</span></div>
-    <div><span class="wn" style="animation:none;transform:scale(1)"><p>a country album</p><small>♥ 1 person wants this</small></span><span class="lbl">posted · pops in for everyone, live</span></div>
-  </div>
+<section>
+ <h2>Atoms</h2>
+ <div class="grid g2">
+  <div class="card"><span class="k">Pill button · What’s next? · default / hover</span>
+   <div class="stage"><div style="display:flex;gap:16px"><span class="pill">What’s next? <i></i></span><span class="pill h">What’s next? <i></i></span></div></div></div>
+  <div class="card"><span class="k">Song drawer · closed / hover (open)</span>
+   <div class="stage"><span class="drawer" style="top:32%"><b>▶</b><span>Wrecking Ball</span></span><span class="drawer h" style="top:72%"><b>▶</b><span>Wrecking Ball</span></span></div></div>
+  <div class="card"><span class="k">Album dots · only inside an album</span>
+   <div class="stage"><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="card"><span class="k">Credit · always, bottom centre</span>
+   <div class="stage"><span class="credit">Student project · Digital Products 2026 · non-commercial · photos © their owners</span></div></div>
+ </div>
 </section>
 
-<style>
-.ek{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.ek article{border:1px solid rgba(237,235,230,.18);overflow:hidden}
-.ek .hd{padding:18px 16px 14px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
-.ek .hd b{font-size:30px;line-height:1}
-.ek .pal{display:flex;height:22px}.ek .pal i{flex:1}
-.ek p{padding:10px 16px 14px;font:400 12px/1.5 var(--mono)}
-.ek p span{opacity:.55}
-</style>
-<section class="band" id="eras">
-  <p class="lbl">05</p><h2>Era kits</h2>
-  <p class="lede">What each era is allowed to change: palette, display face, dive grammar, the song. Everything else is anchored.</p>
-  <div class="ek" id="ek"></div>
-  <p class="lede" style="margin-top:30px">Rule of thumb: at most three big changes per era. Text stays black or white. If an album cover has no type on it, the site shows no title for it either.</p>
-  <p class="nav"><a class="go" href="./">Open the product ↗</a></p>
+<section>
+ <h2>Molecules</h2>
+ <div class="card"><span class="k">Language A · the name — each letter keeps switching between the ten album faces</span>
+  <div class="name" id="name"></div></div>
+ <div class="card" style="margin-top:16px"><span class="k">Language A · the same treatment on the wall</span>
+  <div class="name" id="next" style="font-size:clamp(44px,6vw,96px)"></div></div>
+ <div class="card" style="margin-top:16px"><span class="k">The arc · covers almost touching, tilted with the curve; it never ends</span>
+  <div class="arc" id="arc"></div></div>
 </section>
 
+<section>
+ <h2>Layout</h2>
+ <p class="lead">Fixed anchors on every screen. Only the middle moves.</p>
+ <div class="screen" style="margin-top:24px">
+  <span style="left:3%;top:5%;font:400 18px/1 var(--logo);text-transform:none">MILEY<span class="tag">logo · not a button</span></span>
+  <span style="right:3%;top:4%"><span class="pill" style="font-size:10px;padding:6px 8px;gap:12px">What’s next? <i></i></span><span class="tag" style="text-align:right">always one click away</span></span>
+  <span style="left:3%;bottom:8%">2013 — 2014<span class="tag">dates of the moment</span></span>
+  <span style="left:50%;bottom:9%;translate:-50% 0;text-align:center"><span class="dots" style="justify-content:center"><i></i><i class="on"></i><i></i><i></i><i></i></span><span class="tag">inside albums only</span></span>
+  <span style="right:0;bottom:24%"><span class="drawer" style="position:static;translate:none;font-size:10px;padding:6px 26px 6px 6px"><b style="width:24px;height:24px">▶</b></span><span class="tag" style="text-align:right;margin-right:12px">song drawer</span></span>
+  <span style="left:50%;bottom:1.5%;translate:-50% 0"><span class="credit" style="font-size:8px">Student project</span></span>
+  <span style="left:50%;top:50%;translate:-50% -50%;color:var(--dim);text-transform:none;font:500 16px var(--grot)">the album / the arc / the wall</span>
+ </div>
+</section>
+
+<section>
+ <h2>Flow &amp; states</h2>
+ <div class="flow">
+  <div><span class="k">01 · Language A</span><b>Opening</b><p>Ten covers strobe like cuts in a music video. MILEY builds itself. The edge of the arc peeks in.</p></div>
+  <div><span class="k">02</span><b>The arc</b><p>Scroll down: it rises and turns. Scroll up: back to the top. Pick a cover.</p></div>
+  <div><span class="k">03 · Language B</span><b>The journey</b><p>Inside an album you keep scrolling; at its end the next cover rises and pulls you deeper.</p></div>
+  <div><span class="k">04</span><b>Recap</b><p>After the tenth: a flight through every photo and quote, deeper and deeper.</p></div>
+  <div><span class="k">05 · Language A</span><b>What’s next?</b><p>The fans’ wall. Its own place — not a stop on the wheel.</p></div>
+ </div>
+ <table>
+  <tr><th>State</th><th>Body class</th><th>What shows</th></tr>
+  <tr><td>Opening</td><td>intro</td><td>strobe, name, What’s next?, credit</td></tr>
+  <tr><td>Arc</td><td>—</td><td>logo, What’s next?, song drawer, “Ten albums. One life.”</td></tr>
+  <tr><td>Inside an album</td><td>indive</td><td>+ dates, album dots</td></tr>
+  <tr><td>Album on a light ground</td><td>indive lightdive</td><td>anchors turn ink</td></tr>
+  <tr><td>Album → album</td><td>indive (mode: door)</td><td>the door transition, input paused</td></tr>
+  <tr><td>Recap</td><td>rc</td><td>only the flight and the credit</td></tr>
+  <tr><td>Wall</td><td>fdown</td><td>the wall, back to albums, credit</td></tr>
+ </table>
+</section>
+
+<section>
+ <h2>Doors</h2>
+ <p class="lead">Nine ways from one album into the next. Every one is different; every one goes deeper.</p>
+ <div class="grid g3" id="doors" style="margin-top:24px"></div>
+</section>
+
+<section>
+ <h2>Era kits</h2>
+ <p class="lead">Language B: each album speaks its cover — palette, typeface, and how you move through it.</p>
+ <div class="grid g2" id="eras" style="margin-top:24px"></div>
+</section>
+</div>
+
+<footer>MILEY — Scroll in · student project, Digital Products 2026 · non-commercial · photos © their owners · this page lives in the same folder as the product and reads the same data.</footer>
+
+<script src="js/eras.js"></script>
 <script>
 {
-const E=[
-['01','Meet Miley Cyrus',"700 1em 'Fredoka'",["#E8168C","#FFFFFF","#1A1A1A","#FFFFFF","#F7DED5"],'pages — notebook pages flip','Party in the U.S.A.'],
-['02','Can’t Be Tamed',"900 1em 'Big Shoulders Stencil Display'",["#161512","#BBAB92","#161512","#EDE6DA","#BBAB92"],'forward dive','Can’t Be Tamed'],
-['03','Bangerz',"400 1em 'Monoton'",["#151A22","#E4B9AD","#151A22","#F2E9F5","#E64F9B"],'swing — wrecking-ball drops + shake','Wrecking Ball'],
-['04','Dead Petz',"400 1em 'Rubik Wet Paint'",["#2A1F2B","#F1E4E2","#2A1F2B","#F1E4E2","#E71DBF"],'melt — float, warp, hue-shift','Dooo It!'],
-['05','Younger Now',"400 1em 'Rye'",["#D2E002","#FD869B","#53302F","#53302F","#FD869B"],'stack — each photo lands on the pile','Malibu'],
-['06','Fire · Wedding · Split',"400 1em 'Archivo Black'",["#0B0B0B","#FFFFFF","#0B0B0B","#FFFFFF","#C2C2C2"],'burn — cover burns open','Mother’s Daughter'],
-['07','Plastic Hearts',"700 1em 'Karantina'",["#0C0A0C","#C12768","#0C0A0C","#F4D7E3","#C12768"],'cut — one thing at a time, flash','Midnight Sky'],
-['08','Endless Summer Vacation',"italic 700 1em 'Bodoni Moda'",["#06446B","#E9EEF5","#06446B","#FFFFFF","#8DA9CB"],'sky — rise upward','Flowers'],
-['09','Something Beautiful',"400 1em 'Italiana'",["#412422","#D6D5D2","#412422","#E9E2DC","#A49A96"],'spiral — vortex inward','Something Beautiful'],
-['10','Bass Persuades',"400 1em 'Bebas Neue'",["#F4F1EC","#FFFFFF","#0E0D0D","#0E0D0D","#0E0D0D"],'catalog — clean 3-column sheet','Let’s Get Married']];
-const names=['--cbg','--ccard','--cink','--ctx','--cacc'];
-document.getElementById('eraSw').innerHTML=E.map(e=>`<div style="display:grid;grid-template-columns:200px repeat(5,minmax(0,1fr));gap:6px;align-items:center"><span class="lbl">${e[0]} · ${e[1]}</span>${e[3].map((c,i)=>`<span style="background:${c};height:34px;box-shadow:inset 0 0 0 1px rgba(237,235,230,.15);display:flex;align-items:flex-end;padding:2px 5px;font:400 10px var(--mono);color:${i===0&&c==='#F4F1EC'||c==='#FFFFFF'||c==='#D2E002'||c.startsWith('#E')||c.startsWith('#F')||c.startsWith('#D')||c.startsWith('#B')||c.startsWith('#C')||c.startsWith('#8')||c.startsWith('#A')?'#0E0D0D':'#EDEBE6'}">${c}</span>`).join('')}</div>`).join('');
-document.getElementById('ek').innerHTML=E.map(e=>`<article><div class="hd" style="background:${e[3][0]};color:${e[3][3]}"><span class="lbl" style="opacity:.7;color:inherit">${e[0]}</span><b style="font:${e[2]};font-size:30px">${e[1]}</b></div><div class="pal">${e[3].map(c=>`<i style="background:${c}"></i>`).join('')}</div><p>${e[4]}<br><span>♪ ${e[5]}</span></p></article>`).join('');
+const A=E.filter(e=>!e.q2),font=e=>`${e.fs||'normal'} ${e.fw||400} 1em ${e.f},sans-serif`,$=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#accents').innerHTML=A.map(e=>`<div class="sw"><i style="background:${e.a}"></i><span>${esc(e.t)}<br>${e.a}</span></div>`).join('');
+$('#faces').innerHTML=A.map(e=>`<span style="font:${font(e)};font-size:30px">${esc(e.f.replace(/'/g,''))}</span>`).join('');
+const live=(el,word)=>{el.innerHTML=[...word].map(c=>`<span>${c===' '?'&nbsp;':esc(c)}</span>`).join('');const sp=[...el.children];
+ const set=s=>{const e=A[Math.floor(Math.random()*A.length)];s.style.font=font(e);s.style.fontSize='1em';s.style.lineHeight='.85';s.style.color=Math.random()<.18?e.a:''};sp.forEach(set);
+ setInterval(()=>sp.forEach(s=>{if(Math.random()<.35)set(s)}),170)};
+live($('#name'),'MILEY');live($('#next'),'WHAT’S NEXT?');
+{const arc=$('#arc'),R=520,st=13.5;let p=0;arc.innerHTML=A.map(e=>`<img src="${e.img}" alt="">`).join('');const im=[...arc.children];
+ const draw=()=>{p+=.004;im.forEach((el,i)=>{let d=((i-p)%A.length+A.length+A.length/2)%A.length-A.length/2;const a=d*st*Math.PI/180;el.style.transform=`translate(-50%,0) translate(${-R*Math.sin(a)}px,${R*(1-Math.cos(a))}px) rotate(${-d*st}deg)`;el.style.opacity=Math.abs(d)>4.5?0:1;el.style.zIndex=100-Math.round(Math.abs(d)*10)});requestAnimationFrame(draw)};draw()}
+const D=['zoom','spin','iris','tilt','split','flip','tunnel','strobe','fall'];
+$('#doors').innerHTML=D.map((n,k)=>`<div class="card"><span class="k">${String(k+1).padStart(2,'0')} → ${String(k+2).padStart(2,'0')} · ${n}</span><div class="door"><i style="--a:${n};background-image:url(${A[k+1].img})"></i></div></div>`).join('');
+const how={fan:'her own 2007 website',zine:'a free zine',punk:'a punk flyer wall',book:'a white album you page through',cage:'grunge — photocopy, tape, stencil',swing:'pop cards that swing in like a wrecking ball',burn:'black cards, a red line, a fire',sky:'everything on a turning reel',spiral:'a spiral with air between things',catalog:'a clean catalogue grid'};
+$('#eras').innerHTML=A.map((e,i)=>`<div class="card era"><img src="${e.img}" alt="${esc(e.t)} cover"><div><span class="k">${String(i+1).padStart(2,'0')} · ${esc(e.y)}</span><h4 style="font:${font(e)};font-size:30px">${esc(e.t)}</h4><div class="pal">${(e.cp||[]).map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}<i style="background:${e.a}" title="accent ${e.a}"></i></div><p class="mono" style="color:var(--dim)">${esc(how[e.site||e.g]||e.g)} · ▶ ${esc(e.song||'')}</p></div></div>`).join('');
 }
 </script>
 </body>
