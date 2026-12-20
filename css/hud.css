@@ -9,3 +9,4 @@ body.rc #wnext,body.fdown #wnext{opacity:0;pointer-events:none}
 #dates{bottom:34px;left:40px;max-width:30vw}
 #hint{bottom:34px;right:40px;text-align:right;opacity:.7;max-width:28vw}
 #accline{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:41;transition:width .2s,background .4s}
+#credit{position:fixed;left:50%;bottom:9px;transform:translateX(-50%);z-index:47;margin:0;font:400 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);padding:4px 8px;border-radius:3px;white-space:nowrap;pointer-events:none}
