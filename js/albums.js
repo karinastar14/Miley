@@ -55,7 +55,7 @@ function buildBook(e){const P=e.p||[],m=e.m,Q=e.q||[],ph=(i,cls,st)=>P[i]?`<div 
 function renderBook(){const B=$('#book');if(!B)return;const NL=layers.length;
  layers.forEach((l,i)=>{const f=Math.min(1,Math.max(0,d-i));const a=-180*(f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2);l.el.style.transform=`rotateY(${a}deg)`;l.el.style.zIndex=f>.5?i+1:NL*2-i;l.el.querySelector('.sh').style.opacity=Math.sin(f*Math.PI)*.9});
  const open=Math.min(1,Math.max(0,d)),close=Math.min(1,Math.max(0,d-(NL-1)));const sx=-25*(1-open)+25*close;
- B.style.transform=`translate(calc(-50% + ${sx}%),-48%) scale(${.92+.08*open-.08*close})`;const pc=$('#bkc b');if(pc)pc.textContent=`${Math.min(NL,Math.max(1,Math.ceil(d+.01)))} / ${NL}`;
+ B.style.transform=`translate(calc(-50% + ${sx}%),-48%) scale(${.92+.08*open-.08*close})`;const pc=$('#bkc b'),pn=Math.min(NL,Math.max(1,Math.ceil(d+.01)));if(pc){if(pc.dataset.n&&+pc.dataset.n!==pn)SND.page();pc.dataset.n=pn;pc.textContent=`${pn} / ${NL}`}
  $('#depth b').style.height=Math.min(100,dt/maxD*100)+'%'}
 
 const ZG=['cage','swing','burn','sky','spiral'];

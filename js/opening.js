@@ -8,9 +8,9 @@ setInterval(()=>{if(mode!=='intro')return;mls.forEach(sp=>{if(Math.random()<.35)
 const PAP=$('#pap'),pause=ms=>new Promise(r=>setTimeout(r,ms));
 // one camera going off: a burst of light somewhere on screen, the shutter, sometimes the flash recharging
 function snap(x,y,wash=true,loud=1){const b=document.createElement('b');b.style.left=(x??10+Math.random()*80)+'%';b.style.top=(y??10+Math.random()*80)+'%';PAP.appendChild(b);
- if(wash){const w=document.createElement('i');PAP.appendChild(w);setTimeout(()=>w.remove(),260)}setTimeout(()=>b.remove(),360);SND.shutter(loud,Math.random()<.25)}
+ if(wash){const w=document.createElement('i');PAP.appendChild(w);setTimeout(()=>w.remove(),260)}setTimeout(()=>b.remove(),360);SND.shutter(loud)}
 async function paparazzi(n,gap){for(let k=0;k<n;k++){snap(null,null,Math.random()<.5,.6+Math.random()*.5);await pause(gap*(.5+Math.random()))}}
-async function buildName(){
+async function buildName(){SND.announce();
  for(let k=0;k<mls.length;k++){mls[k].classList.add('in');await pause(140);snap(20+k*15,37,false,.9)}   // each letter lands under a flash
  const until=performance.now()+2600;while(performance.now()<until){if(Math.random()<.55)snap(null,null,Math.random()<.3,.5+Math.random()*.4);await pause(180+Math.random()*260)}  // the name keeps changing, cameras keep going
  await paparazzi(7,70);snap(50,40,true,1.1);                     // the closing burst
