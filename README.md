@@ -7,7 +7,7 @@ Student project, Digital Products course, 2026. Non-commercial. Photos belong to
 
 ## The journey
 
-1. **Opening** — the ten covers flash like cuts in a music video, then MILEY builds itself letter by letter, each letter in another album's typeface. The edge of the album arc peeks in from below.
+1. **Opening** — tap to enter (sound on). A crowd swells; the ten covers flash like cuts in a music video, then MILEY builds itself letter by letter, each letter in another album's typeface. The edge of the album arc peeks in from below.
 2. **The arc** — scroll down and the arc rises; it turns as you scroll. Pick a cover to start. Scroll up to go back to the top.
 3. **The journey** — inside an album you keep scrolling, and at its end the next cover rises and pulls you deeper. Every transition is different. You travel through all ten without coming back out.
 4. **Recap** — after the tenth album you fly through every photo and quote from her life.
@@ -40,6 +40,9 @@ css/
   nav.css             album dots
   recap.css           recap flight
   forum.css           What's next? wall
+  backdrop.css        the arc's background in the colours of the album you're on
+  sound.css           entry gate (tap to enter, sound on) and the sound switch
+  lite.css            phones: heavy effects off
 
 js/
   eras.js             data: the ten eras — dates, moments, photos, quotes, cover palettes
@@ -49,6 +52,8 @@ js/
   hud.js              updates the anchors
   wheel-render.js     draws the arc as it turns
   albums.js           builds and draws each album
+  sound.js            all sound, made in the browser (Web Audio): crowd, camera flash, boom, whoosh
+  backdrop.js         cross-fades the arc's background to the current album
   store.js            browser-only storage for the wall when it runs outside Claude
   forum.js            What's next? wall
   journey.js          recap, album-to-album transitions, input, navigation

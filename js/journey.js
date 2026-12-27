@@ -23,7 +23,7 @@ function leaveForum(){document.body.classList.remove('fdown');setTimeout(()=>{mo
 $('#fback').addEventListener('click',leaveForum);
 function goEnd(){mode='end';document.body.classList.add('down');setHUD()}
 function backUp(){document.body.classList.remove('down');setTimeout(()=>{mode='tl';acc=0;setHUD()},500)}
-function input(dx,dy){if(mode==='intro'){hpT=Math.max(0,Math.min(1,hpT+dy/900));hpLast=performance.now();return}
+function input(dx,dy){if(mode==='intro'&&!entered){begin(true);return}if(mode==='intro'){hpT=Math.max(0,Math.min(1,hpT+dy/900));hpLast=performance.now();return}
  if(performance.now()<lockT){acc=0;return}
  if(mode==='intro')return;
  if(mode==='recap'){rzt+=Math.max(-120,Math.min(120,dy))*.6;if(rzt<-260){leaveRecap();return}if(rzt>rcLen+250){recapToForum()}rzt=Math.max(-300,Math.min(rcLen+300,rzt));return}if(mode==='intro'){if(dy>4||dx>4)showOne();return}
@@ -37,7 +37,7 @@ function input(dx,dy){if(mode==='intro'){hpT=Math.max(0,Math.min(1,hpT+dy/900));
 addEventListener('wheel',e=>{e.preventDefault();let k=e.deltaMode===1?32:1;input(e.deltaX*k,e.deltaY*k)},{passive:false});
 let ty=null,tx=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchmove',e=>{if(ty==null)return;const y=e.touches[0].clientY,x=e.touches[0].clientX;input((tx-x)*2.2,(ty-y)*2.2);ty=y;tx=x},{passive:true});
-addEventListener('keydown',e=>{if(mode==='recap'){if(e.key==='Escape')leaveRecap();if(e.key==='ArrowDown'||e.key===' ')input(0,320);if(e.key==='ArrowUp')input(0,-320);return}
+addEventListener('keydown',e=>{if(mode==='intro'&&!entered){if(e.key==='Enter'||e.key===' '){e.preventDefault();begin(true)}return}if(mode==='recap'){if(e.key==='Escape')leaveRecap();if(e.key==='ArrowDown'||e.key===' ')input(0,320);if(e.key==='ArrowUp')input(0,-320);return}
  if(mode==='forum'){if(e.key==='Escape')leaveForum();return}
  if(mode==='intro'){showOne();return}
  if(mode==='one'){if(e.key==='ArrowUp'){document.body.classList.remove('down');backToIntro()}else leaveIntro();return}
@@ -71,7 +71,7 @@ const TR=[
  {n:'strobe',k:[{transform:'scale(1)',opacity:1},{transform:'scale(1.8)',opacity:.15},{transform:'scale(3)',opacity:1},{transform:'scale(5)',opacity:.15},{transform:'scale(9)',opacity:1}],e:'steps(5,end)'},
  {n:'fall',k:[{transform:'scale(1) rotate(0)',filter:'brightness(1)'},{transform:'scale(.04) rotate(-35deg)',filter:'brightness(0)'}]}];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function goTo(n){if(mode!=='dive')return;mode='door';setHUD();const e=E[n],T=TR[(n+TR.length-1)%TR.length];
+async function goTo(n){if(mode!=='dive')return;mode='door';setHUD();SND.whoosh(1.6);const e=E[n],T=TR[(n+TR.length-1)%TR.length];
  DOOR.querySelectorAll('.x').forEach(x=>x.remove());DC.style.cssText=`background-image:url(${e.img})`;DC.style.opacity=1;DOOR.style.opacity=1;DOOR.classList.add('on');
  DK.animate([{opacity:0},{opacity:.6}],{duration:650,fill:'forwards'});
  await DC.animate([{transform:'translateY(85vh) scale(.55) rotate(-4deg)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;

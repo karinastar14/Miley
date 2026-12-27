@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="css/eras.css">
 <link rel="stylesheet" href="css/book-clean.css">
 <link rel="stylesheet" href="css/forum.css">
+<link rel="stylesheet" href="css/backdrop.css">
+<link rel="stylesheet" href="css/sound.css">
 <link rel="stylesheet" href="css/lite.css">
 </head>
 <body class="intro">
@@ -32,13 +34,14 @@
 
 <div id="accline"></div>
 <div class="anchor" id="logo">MILEY</div>
-<div class="anchor" id="count" hidden>00 / 10</div><a id="wnext" role="button" tabindex="0">What’s next? <i></i></a>
+<div class="anchor" id="count" hidden>00 / 10</div><a id="wnext" role="button" tabindex="0">What’s next? <i></i></a><button id="snd" type="button" aria-pressed="true">Sound on</button>
 <div class="anchor" id="dates"></div>
 <div class="anchor" id="hint"></div>
 
 
 <section id="intro">
   <div id="strobe"></div>
+  <div id="enter"><button id="enterOn" type="button">Tap to enter <i></i></button><span>sound on — a concert is about to start</span><button id="enterOff" type="button">enter without sound</button></div>
   <h1 id="mname" aria-label="Miley"></h1>
   <p id="isub">ten albums · one life</p>
   <p id="ihint">scroll ↓</p>
@@ -49,7 +52,7 @@
 
 
 <div id="gridin"></div>
-<section id="tl"><div id="track"></div><div id="tlh"><h2>Ten albums. One life.</h2></div><div id="gate">keep scrolling to fall into this era<i></i></div></section>
+<section id="tl"><div id="tlbg" aria-hidden="true"><i></i><i></i></div><div id="track"></div><div id="tlh"><h2>Ten albums. One life.</h2></div></section>
 
 
 <a id="play" target="_blank" rel="noopener"><b>▶</b><span></span></a>
@@ -82,6 +85,7 @@
 <script src="js/eras.js"></script>
 <script src="js/core.js"></script>
 <script src="js/wheel.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/opening.js"></script>
 <script src="js/hud.js"></script>
 <script src="js/wheel-render.js"></script>
@@ -89,6 +93,7 @@
 <script src="js/store.js"></script>
 <script src="js/forum.js"></script>
 <script src="js/journey.js"></script>
+<script src="js/backdrop.js"></script>
 <script src="js/loop.js"></script>
 </body>
 </html>
