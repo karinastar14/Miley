@@ -23,7 +23,7 @@ function leaveForum(){document.body.classList.remove('fdown');setTimeout(()=>{mo
 $('#fback').addEventListener('click',leaveForum);
 function goEnd(){mode='end';document.body.classList.add('down');setHUD()}
 function backUp(){document.body.classList.remove('down');setTimeout(()=>{mode='tl';acc=0;setHUD()},500)}
-function input(dx,dy){if(mode==='intro'&&!entered){begin(true);return}if(mode==='intro'){hpT=Math.max(0,Math.min(1,hpT+dy/900));hpLast=performance.now();return}
+function input(dx,dy){if(mode==='intro'&&!entered){begin(true);return}if(mode==='intro'&&!introReady)return;if(mode==='intro'){hpT=Math.max(0,Math.min(1,hpT+dy/900));hpLast=performance.now();return}
  if(performance.now()<lockT){acc=0;return}
  if(mode==='intro')return;
  if(mode==='recap'){rzt+=Math.max(-120,Math.min(120,dy))*.6;if(rzt<-260){leaveRecap();return}if(rzt>rcLen+250){recapToForum()}rzt=Math.max(-300,Math.min(rcLen+300,rzt));return}if(mode==='intro'){if(dy>4||dx>4)showOne();return}

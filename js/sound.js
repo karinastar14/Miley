@@ -14,7 +14,7 @@ const SND=(()=>{
   // two seconds of white noise, reused by every sound
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  crowd();return ac}
+  return ac}
 
  const src=()=>{const s=ac.createBufferSource();s.buffer=noise;return s};
  const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)};
@@ -27,7 +27,7 @@ const SND=(()=>{
    const g=ac.createGain();g.gain.value=k?.35:.8;
    const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.13+k*.07;lg.gain.value=.35;lfo.connect(lg);lg.connect(g.gain);lfo.start();
    s.connect(bp);bp.connect(g);g.connect(crowdG);s.start()})}
- function crowdTo(v,sec){if(!ac)return;const t=ac.currentTime;crowdG.gain.cancelScheduledValues(t);crowdG.gain.setValueAtTime(crowdG.gain.value,t);crowdG.gain.linearRampToValueAtTime(v,t+sec)}
+ function crowdTo(v,sec){if(!ac)return;if(!crowdG)crowd();const t=ac.currentTime;crowdG.gain.cancelScheduledValues(t);crowdG.gain.setValueAtTime(crowdG.gain.value,t);crowdG.gain.linearRampToValueAtTime(v,t+sec)}
 
  // camera flash: a bright click and a short hiss
  function flash(){if(!ac)return;const t=ac.currentTime;
@@ -36,6 +36,12 @@ const SND=(()=>{
   const o=ac.createOscillator(),og=ac.createGain();o.type='square';o.frequency.setValueAtTime(2400+Math.random()*600,t);env(og,t,.001,.08,.03);
   o.connect(og);og.connect(master);o.start(t);o.stop(t+.06)}
 
+ // a camera: mirror slap + shutter, two clicks a few ms apart; sometimes the flash recharging
+ function shutter(loud=1,whine=false){if(!ac)return;const t=ac.currentTime+Math.random()*.01;
+  [[0,.5,4200],[.045+Math.random()*.02,.35,2600]].forEach(([dt,v,f])=>{const s=src(),bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=.9;
+   const g=ac.createGain();env(g,t+dt,.001,v*loud,.035);s.connect(bp);bp.connect(g);g.connect(master);s.start(t+dt);s.stop(t+dt+.06)});
+  if(whine){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(2800,t+.08);o.frequency.exponentialRampToValueAtTime(9000,t+.6);
+   g.gain.setValueAtTime(0,t+.08);g.gain.linearRampToValueAtTime(.025*loud,t+.2);g.gain.linearRampToValueAtTime(0,t+.62);o.connect(g);g.connect(master);o.start(t+.08);o.stop(t+.65)}}
  // a deep boom when a letter lands; the last one is bigger
  function boom(big){if(!ac)return;const t=ac.currentTime;
   const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(big?120:100,t);o.frequency.exponentialRampToValueAtTime(38,t+.25);
@@ -55,7 +61,7 @@ const SND=(()=>{
  if(btn)btn.addEventListener('click',e=>{e.stopPropagation();toggle()});
  paint();
 
- return{start(withSound){if(withSound===false&&on)toggle();if(!on)return;init();ac.resume()},flash,boom,whoosh,crowdTo,get on(){return on}}
+ return{start(withSound){if(withSound===false&&on)toggle();if(!on)return;init();ac.resume()},flash,shutter,boom,whoosh,crowdTo,get on(){return on}}
 })();
 // any later tap or key un-suspends audio if the first gesture didn't count
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{try{if(SND.on)SND.start()}catch(e){}},{passive:true}));

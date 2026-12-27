@@ -14,3 +14,12 @@
 body.rc #snd,body.fdown #snd{opacity:0;pointer-events:none}
 body.lightdive #snd{color:#1a1414;border-color:rgba(26,20,20,.4)}
 @media (max-width:600px){#snd{top:68px;right:20px}}
+
+/* paparazzi: camera flashes bursting at random spots, plus a soft wash over the whole screen */
+#pap{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+#pap b{position:absolute;width:46vmin;height:46vmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.85) 8%,rgba(255,255,255,.25) 28%,transparent 62%);animation:pop .32s ease-out forwards}
+#pap i{position:absolute;inset:0;background:#fff;animation:wash .22s ease-out forwards}
+@keyframes pop{0%{opacity:1;scale:.6}100%{opacity:0;scale:1.15}}
+@keyframes wash{0%{opacity:.35}100%{opacity:0}}
+body.intro #tlbg{opacity:0}
+#tlbg{transition:opacity 1.2s}
