@@ -52,7 +52,7 @@ js/
   hud.js              updates the anchors
   wheel-render.js     draws the arc as it turns
   albums.js           builds and draws each album
-  sound.js            all sound, made in the browser (Web Audio): camera shutters, page turns, one world of sound per album
+  sound.js            all sound and music, made in the browser (Web Audio): camera shutters, page turns, and a small sequencer with one original loop per album
   era-sound.js        decides which album's sound plays (soft on hover in the arc, full inside the album)
   backdrop.js         cross-fades the arc's background to the current album
   store.js            browser-only storage for the wall when it runs outside Claude
